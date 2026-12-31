@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Data Cleaning and Report Tool</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;color:#222}
+header{background:#1f3a5f;color:white;padding:40px 20px;text-align:center}
+main{max-width:800px;margin:30px auto;padding:0 20px}
+.card{background:white;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#1f3a5f}
+pre{background:#111;color:#7CFC98;padding:16px;border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#1f3a5f;color:white}
+a{color:#1f6feb;font-weight:bold}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>Python Data Cleaning and Report Tool</h1>
+<p>By Tazeen Jamna</p>
+</header>
+<main>
+<div class="card">
+<h2>About the Project</h2>
+<p>This Python tool cleans messy student CSV data and generates a summary report. It removes duplicate and invalid records, fixes missing values and formatting, and saves clean, ready-to-use data.</p>
+<p><a href="https://github.com/Tazeen-1/python-data-cleaning-report-tool">View Source Code on GitHub</a></p>
+</div>
+<div class="card">
+<h2>Features</h2>
+<ul>
+<li>Removes duplicate records</li>
+<li>Removes invalid rows like marks above 100 or negative age</li>
+<li>Fixes missing city values as Unknown</li>
+<li>Fixes extra spaces and capitalisation</li>
+<li>Generates average, highest, lowest marks and topper</li>
+<li>Counts students city-wise</li>
+</ul>
+</div>
+<div class="card">
+<h2>Sample Output</h2>
+<pre>DATA CLEANING REPORT
+
+Total rows before cleaning: 12
+Total rows after cleaning: 7
+Duplicate rows removed: 1
+Invalid rows removed: 4
+Missing values fixed: 1
+
+Average marks: 81.00
+Highest marks: 95.0
+Lowest marks: 59.0
+Topper: Fatima Begum</pre>
+</div>
+<div class="card">
+<h2>Cleaned Data</h2>
+<table>
+<tr><th>Name</th><th>Age</th><th>Marks</th><th>City</th></tr>
+<tr><td>Tazeen Jamna</td><td>21</td><td>92</td><td>Bengaluru</td></tr>
+<tr><td>Rahul Sharma</td><td>22</td><td>85</td><td>Delhi</td></tr>
+<tr><td>Mohammed Ali</td><td>23</td><td>67</td><td>Unknown</td></tr>
+<tr><td>Sneha Reddy</td><td>21</td><td>88</td><td>Hyderabad</td></tr>
+<tr><td>Fatima Begum</td><td>22</td><td>95</td><td>Bengaluru</td></tr>
+<tr><td>Divya Menon</td><td>20</td><td>81</td><td>Chennai</td></tr>
+<tr><td>Imran Sheikh</td><td>24</td><td>59</td><td>Hyderabad</td></tr>
+</table>
+</div>
+</main>
+<footer>Made with Python, HTML and CSS</footer>
+</body>
+</html>
