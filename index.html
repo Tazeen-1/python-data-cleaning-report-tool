@@ -5,70 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Data Cleaning and Report Tool</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;color:#222}
-header{background:#1f3a5f;color:white;padding:40px 20px;text-align:center}
-main{max-width:800px;margin:30px auto;padding:0 20px}
-.card{background:white;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#1f3a5f}
-pre{background:#111;color:#7CFC98;padding:16px;border-radius:8px;overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{border:1px solid #ddd;padding:10px;text-align:left}
-th{background:#1f3a5f;color:white}
-a{color:#1f6feb;font-weight:bold}
-footer{text-align:center;padding:20px;color:#666}
+body{font-family:Arial,sans-serif;background:#eef2ff;margin:0;padding:24px;color:#1e293b}
+.box{max-width:900px;margin:auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 8px 30px #0002}
+h1{color:#4f46e5;margin-bottom:4px} textarea{width:100%;height:150px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
+button{background:#4f46e5;color:#fff;border:0;padding:11px 18px;border-radius:9px;cursor:pointer;margin:8px 6px 8px 0;font-weight:bold}
+button:hover{background:#4338ca}.light{background:#e0e7ff;color:#3730a3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.card{background:#eef2ff;padding:16px;border-radius:12px;text-align:center}.card b{font-size:24px;color:#4f46e5;display:block}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #e2e8f0;padding:9px;text-align:left}th{background:#4f46e5;color:#fff}
+#msg{font-weight:bold;color:#15803d}
 </style>
 </head>
 <body>
-<header>
-<h1>Python Data Cleaning and Report Tool</h1>
-<p>By Tazeen Jamna</p>
-</header>
-<main>
-<div class="card">
-<h2>About the Project</h2>
-<p>This Python tool cleans messy student CSV data and generates a summary report. It removes duplicate and invalid records, fixes missing values and formatting, and saves clean, ready-to-use data.</p>
-<p><a href="https://github.com/Tazeen-1/python-data-cleaning-report-tool">View Source Code on GitHub</a></p>
+<div class="box">
+<h1>Data Cleaning and Report Tool</h1>
+<p>Paste messy student CSV data, upload a CSV file, or load sample data. The tool removes duplicates and invalid records, fixes missing marks, and generates a full report.</p>
+<p><b>Format:</b> name, age, marks</p>
+<textarea id="input" placeholder="name,age,marks&#10; Aarav ,17,88&#10;Meera,16,&#10;Aarav,17,88"></textarea><br>
+<input type="file" id="file" accept=".csv,.txt">
+<br>
+<button class="light" onclick="loadSample()">Load Sample Data</button>
+<button onclick="cleanData()">Clean Data and Generate Report</button>
+<p id="msg"></p>
+<div id="result"></div>
 </div>
-<div class="card">
-<h2>Features</h2>
-<ul>
-<li>Removes duplicate records</li>
-<li>Removes invalid rows like marks above 100 or negative age</li>
-<li>Fixes missing city values as Unknown</li>
-<li>Fixes extra spaces and capitalisation</li>
-<li>Generates average, highest, lowest marks and topper</li>
-<li>Counts students city-wise</li>
-</ul>
-</div>
-<div class="card">
-<h2>Sample Output</h2>
-<pre>DATA CLEANING REPORT
-
-Total rows before cleaning: 12
-Total rows after cleaning: 7
-Duplicate rows removed: 1
-Invalid rows removed: 4
-Missing values fixed: 1
-
-Average marks: 81.00
-Highest marks: 95.0
-Lowest marks: 59.0
-Topper: Fatima Begum</pre>
-</div>
-<div class="card">
-<h2>Cleaned Data</h2>
-<table>
-<tr><th>Name</th><th>Age</th><th>Marks</th><th>City</th></tr>
-<tr><td>Tazeen Jamna</td><td>21</td><td>92</td><td>Bengaluru</td></tr>
-<tr><td>Rahul Sharma</td><td>22</td><td>85</td><td>Delhi</td></tr>
-<tr><td>Mohammed Ali</td><td>23</td><td>67</td><td>Unknown</td></tr>
-<tr><td>Sneha Reddy</td><td>21</td><td>88</td><td>Hyderabad</td></tr>
-<tr><td>Fatima Begum</td><td>22</td><td>95</td><td>Bengaluru</td></tr>
-<tr><td>Divya Menon</td><td>20</td><td>81</td><td>Chennai</td></tr>
-<tr><td>Imran Sheikh</td><td>24</td><td>59</td><td>Hyderabad</td></tr>
-</table>
-</div>
-</main>
-<footer>Made with Python, HTML and CSS</footer>
+<script>
+let cleaned=[],reportText="";
+document.getElementById('file').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  f.text().then(t=>{document.getElementById('input').value=t;});
+};
+function loadSample(){
+document.getElementById('input').value=`name,age,marks
+ Aarav ,17,88
+meera,16,92
+Aarav,17,88
+Kabir,17,
+Sara,16,105
+,17,70
+Rohan,17,abc
+Isha,16,76
+Dev,17,45
+Ananya,16,95`;
+}
+function grade(m){return m>=90?'A':m>=75?'B':m>=60?'C':m>=40?'D':'F';}
+function cleanData(){
+  let lines=document.getElementById('input').value.trim().split(/\n+/).filter(x=>x.trim());
+  if(lines.length && lines[0].toLowerCase().includes('name')) lines.shift();
+  let rows=[],seen=new Set(),dup=0,invalid=0,missing=0;
+  lines.forEach(line=>{
+    let p=line.split(',').map(x=>x.trim());
+    let name=(p[0]||'').replace(/\s+/g,' ');
+    name=name.charAt(0).toUpperCase()+name.slice(1).toLowerCase();
+    let age=p.length>2?parseInt(p[1]):'';
+    let raw=p.length>2?p[2]:p[1];
+    if(!name){invalid++;return;}
+    let marks=raw===''||raw===undefined?null:Number(raw);
+    if(marks!==null && (isNaN(marks)||marks<0||marks>100)){invalid++;return;}
+    let key=name+'-'+age+'-'+marks;
+    if(seen.has(key)){dup++;return;}
+    seen.add(key); rows.push({name,age,marks});
+  });
+  let valid=rows.filter(r=>r.marks!==null).map(r=>r.marks);
+  let avg=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:0;
+  rows.forEach(r=>{if(r.marks===null){r.marks=Math.round(avg);missing++;}});
+  cleaned=rows.sort((a,b)=>b.marks-a.marks);
+  if(!cleaned.length){document.getElementById('msg').innerText='Please add some valid data first.';return;}
+  let marks=cleaned.map(r=>r.marks);
+  let average=(marks.reduce((a,b)=>a+b,0)/marks.length).toFixed(2);
+  let topper=cleaned[0];
+  let pass=((marks.filter(m=>m>=40).length/marks.length)*100).toFixed(1);
+  reportText=`DATA CLEANING REPORT\nTotal records received: ${lines.length}\nClean records: ${cleaned.length}\nDuplicates removed: ${dup}\nInvalid records removed: ${invalid}\nMissing marks fixed: ${missing}\nAverage marks: ${average}\nHighest marks: ${Math.max(...marks)}\nLowest marks: ${Math.min(...marks)}\nTopper: ${topper.name} (${topper.marks})\nPass percentage: ${pass}%`;
+  document.getElementById('msg').innerText='Data cleaned successfully.';
+  document.getElementById('result').innerHTML=`
+  <div class="cards">
+    <div class="card"><b>${cleaned.length}</b>Clean Records</div>
+    <div class="card"><b>${dup}</b>Duplicates Removed</div>
+    <div class="card"><b>${invalid}</b>Invalid Removed</div>
+    <div class="card"><b>${missing}</b>Missing Fixed</div>
+    <div class="card"><b>${average}</b>Average</div>
+    <div class="card"><b>${pass}%</b>Pass Percentage</div>
+  </div>
+  <h3>Topper: ${topper.name} (${topper.marks} marks)</h3>
+  <table><tr><th>Rank</th><th>Name</th><th>Age</th><th>Marks</th><th>Grade</th></tr>
+  ${cleaned.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.age}</td><td>${r.marks}</td><td>${grade(r.marks)}</td></tr>`).join('')}
+  </table>
+  <br><button onclick="downloadCSV()">Download Cleaned CSV</button>
+  <button onclick="downloadReport()">Download Report</button>`;
+}
+function save(name,text){
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download=name;a.click();
+}
+function downloadCSV(){save('cleaned_data.csv','name,age,marks,grade\n'+cleaned.map(r=>`${r.name},${r.age},${r.marks},${grade(r.marks)}`).join('\n'));}
+function downloadReport(){save('report.txt',reportText);}
+</script>
 </body>
 </html>
