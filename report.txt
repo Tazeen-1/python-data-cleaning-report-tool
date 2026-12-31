@@ -1,0 +1,19 @@
+DATA CLEANING REPORT
+
+Total rows before cleaning: 12
+Total rows after cleaning: 7
+Duplicate rows removed: 1
+Invalid rows removed: 4
+Missing values fixed: 1
+
+Average marks: 81.00
+Highest marks: 95.0
+Lowest marks: 59.0
+Topper: Fatima Begum
+
+Students by city:
+Bengaluru: 2
+Delhi: 1
+Unknown: 1
+Hyderabad: 2
+Chennai: 1
